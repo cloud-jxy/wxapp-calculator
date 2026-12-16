@@ -116,6 +116,61 @@ page {
   box-shadow: inset 6rpx 6rpx 14rpx rgba(0, 0, 0, 0.35);
 }
 
+// ---------- 云端记录 ----------
+.cloud-panel {
+  margin: -16rpx 0 32rpx;
+}
+.cloud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.cloud-title {
+  color: @text-dim;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+.cloud-clear {
+  color: @accent;
+  font-size: 24rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  box-shadow:
+    5rpx 5rpx 12rpx @shadow-dark,
+    -5rpx -5rpx 12rpx @shadow-light;
+}
+.cloud-list {
+  width: 100%;
+  white-space: nowrap;
+}
+.cloud-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 18rpx;
+  padding: 14rpx 24rpx;
+  border-radius: 24rpx;
+  background: @bg;
+  box-shadow:
+    6rpx 6rpx 14rpx @shadow-dark,
+    -6rpx -6rpx 14rpx @shadow-light;
+}
+.cloud-expr {
+  color: @text-dim;
+  font-size: 22rpx;
+}
+.cloud-value {
+  margin-top: 6rpx;
+  color: @text;
+  font-size: 32rpx;
+}
+.cloud-empty {
+  color: @text-dim;
+  font-size: 24rpx;
+  padding: 10rpx 0;
+}
+
 .footer {
   margin-top: auto;
   padding-top: 60rpx;

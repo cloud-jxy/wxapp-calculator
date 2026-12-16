@@ -7,6 +7,9 @@ interface KeyItem {
   wide?: boolean;
 }
 
+// 云托管后端地址
+const API_BASE = 'https://express-eaeg-366368-4-1252298930.sh.run.tcloudbase.com';
+
 // ---------- 音效：复用单个 InnerAudioContext，短音频每次 stop+play ----------
 const tapAudio = wx.createInnerAudioContext();
 tapAudio.src = '/assets/sounds/tap.wav';
@@ -148,7 +151,9 @@ Page({
     history: '',
     isError: false,
     justEvaluated: false,
-    keys: KEYS
+    keys: KEYS,
+    cloudHistory: [] as any[],
+    cloudStatus: ''
   },
 
   onLoad() {
@@ -157,6 +162,50 @@ Page({
       this.setData({ statusBarHeight: info.statusBarHeight || 20 });
     } catch (e) { /* 用默认 20px */ }
     warmUpAudio();
+    this.loadCloudHistory();
+  },
+
+  loadCloudHistory() {
+    wx.request({
+      url: `${API_BASE}/api/history`,
+      method: 'GET',
+      success: (res: any) => {
+        if (res.statusCode === 200 && res.data && res.data.ok) {
+          this.setData({ cloudHistory: res.data.items || [], cloudStatus: '' });
+        }
+      },
+      fail: () => {
+        this.setData({ cloudStatus: '云端连接失败' });
+      }
+    });
+  },
+
+  saveCloudHistory(expression: string, result: string) {
+    wx.request({
+      url: `${API_BASE}/api/history`,
+      method: 'POST',
+      header: { 'content-type': 'application/json' },
+      data: { expression, result },
+      success: (res: any) => {
+        if (res.statusCode === 200 && res.data && res.data.ok) this.loadCloudHistory();
+      },
+      fail: () => {}
+    });
+  },
+
+  onClearCloudHistory() {
+    wx.request({
+      url: `${API_BASE}/api/history`,
+      method: 'DELETE',
+      success: () => this.loadCloudHistory(),
+      fail: () => {}
+    });
+  },
+
+  onUseHistory(e: any) {
+    const result = e.currentTarget.dataset.result as string;
+    playTap();
+    this.setData({ display: result, history: '', isError: false, justEvaluated: true });
   },
 
   onKeyTap(e: any) {
@@ -195,6 +244,7 @@ Page({
       try {
         const result = formatResult(evaluate(display));
         this.setData({ history: display + ' =', display: result, justEvaluated: true });
+        this.saveCloudHistory(display, result);
       } catch (err) {
         this.setData({ history: display, display: 'Error', isError: true, justEvaluated: false });
       }

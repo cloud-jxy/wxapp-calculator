@@ -8,6 +8,27 @@
     <view class="display {{isError ? 'is-error' : ''}}">{{display}}</view>
   </view>
 
+  <!-- 云端计算记录 -->
+  <view class="cloud-panel">
+    <view class="cloud-head">
+      <text class="cloud-title">云端记录</text>
+      <text class="cloud-clear" bindtap="onClearCloudHistory">清空</text>
+    </view>
+    <scroll-view class="cloud-list" scroll-x wx:if="{{cloudHistory.length}}">
+      <view
+        class="cloud-item"
+        wx:for="{{cloudHistory}}"
+        wx:key="id"
+        bindtap="onUseHistory"
+        data-result="{{item.result}}"
+      >
+        <text class="cloud-expr">{{item.expression}} =</text>
+        <text class="cloud-value">{{item.result}}</text>
+      </view>
+    </scroll-view>
+    <view class="cloud-empty" wx:else>{{cloudStatus || '暂无云端记录'}}</view>
+  </view>
+
   <!-- 按键区：hover-class 实现按下凹陷 -->
   <view class="keypad">
     <view
