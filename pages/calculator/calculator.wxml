@@ -1,0 +1,25 @@
+<!-- pages/calculator/calculator.wxml — 深色新拟态计算器 -->
+<view class="calc-page">
+  <view class="status-bar" style="height:{{statusBarHeight}}px"></view>
+
+  <!-- 显示屏：内凹新拟态 -->
+  <view class="screen">
+    <view class="history">{{history}}</view>
+    <view class="display {{isError ? 'is-error' : ''}}">{{display}}</view>
+  </view>
+
+  <!-- 按键区：hover-class 实现按下凹陷 -->
+  <view class="keypad">
+    <view
+      wx:for="{{keys}}"
+      wx:key="label"
+      class="key key-{{item.type}} {{item.wide ? 'key-wide' : ''}}"
+      hover-class="key-pressed"
+      hover-stay-time="80"
+      bindtap="onKeyTap"
+      data-value="{{item.value}}"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="footer">NEUMORPHIC CALCULATOR</view>
+</view>

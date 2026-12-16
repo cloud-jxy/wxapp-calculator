@@ -1,0 +1,17 @@
+{
+  "name": "miniprogram-1",
+  "version": "1.0.0",
+  "description": "",
+  "main": ".eslintrc.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "packNpmManually": true,
+  "packNpmRelationList": [
+    { "packageJsonPath": "./package.json", "miniprogramNpmDistDir": "./" }
+  ]
+}

@@ -1,0 +1,126 @@
+// pages/calculator/calculator.less — 深色新拟态 (Neumorphism)
+@bg: #1e1e26;
+@shadow-dark: #14141b;
+@shadow-light: #292933;
+@text: #eaeaf2;
+@text-dim: #6c6c7c;
+@accent: #ff9f43;
+@op-color: #7c8cff;
+
+page {
+  background: @bg;
+}
+
+.calc-page {
+  min-height: 100vh;
+  padding: 0 36rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  background: @bg;
+}
+
+.status-bar {
+  flex-shrink: 0;
+}
+
+// ---------- 显示屏：内凹 ----------
+.screen {
+  margin: 48rpx 0 56rpx;
+  padding: 44rpx 40rpx;
+  min-height: 240rpx;
+  border-radius: 36rpx;
+  background: @bg;
+  box-shadow:
+    inset 10rpx 10rpx 24rpx @shadow-dark,
+    inset -10rpx -10rpx 24rpx @shadow-light;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.history {
+  width: 100%;
+  min-height: 40rpx;
+  color: @text-dim;
+  font-size: 28rpx;
+  text-align: right;
+  word-break: break-all;
+}
+.display {
+  width: 100%;
+  margin-top: 16rpx;
+  color: @text;
+  font-size: 88rpx;
+  font-weight: 300;
+  line-height: 1.15;
+  text-align: right;
+  word-break: break-all;
+}
+.display.is-error {
+  color: #ff5e6c;
+  font-size: 64rpx;
+}
+
+// ---------- 按键网格 ----------
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26rpx;
+}
+
+.key {
+  height: 132rpx;
+  border-radius: 30rpx;
+  background: @bg;
+  color: @text;
+  font-size: 46rpx;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // 凸起：双向外阴影
+  box-shadow:
+    9rpx 9rpx 20rpx @shadow-dark,
+    -9rpx -9rpx 20rpx @shadow-light;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+// 按下：内凹 + 轻微缩放
+.key-pressed {
+  box-shadow:
+    inset 7rpx 7rpx 14rpx @shadow-dark,
+    inset -7rpx -7rpx 14rpx @shadow-light;
+  transform: scale(0.96);
+}
+
+.key-wide {
+  grid-column: span 2;
+}
+.key-fn {
+  color: @accent;
+  font-size: 40rpx;
+}
+.key-op {
+  color: @op-color;
+  font-size: 50rpx;
+}
+.key-eq {
+  background: linear-gradient(135deg, #ffb056, #ff6f61);
+  color: #ffffff;
+  font-size: 52rpx;
+  box-shadow:
+    9rpx 9rpx 20rpx @shadow-dark,
+    -9rpx -9rpx 20rpx @shadow-light;
+}
+.key-eq.key-pressed {
+  box-shadow: inset 6rpx 6rpx 14rpx rgba(0, 0, 0, 0.35);
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 60rpx;
+  text-align: center;
+  color: @text-dim;
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+}
