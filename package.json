@@ -2,8 +2,9 @@
   "name": "miniprogram-1",
   "version": "1.0.0",
   "description": "",
-  "main": ".eslintrc.js",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -12,6 +13,12 @@
   "type": "commonjs",
   "packNpmManually": true,
   "packNpmRelationList": [
-    { "packageJsonPath": "./package.json", "miniprogramNpmDistDir": "./" }
-  ]
+    {
+      "packageJsonPath": "./package.json",
+      "miniprogramNpmDistDir": "./"
+    }
+  ],
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }

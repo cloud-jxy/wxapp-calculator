@@ -1,0 +1,7 @@
+node_modules
+miniprogram_npm
+.git
+.gitignore
+.eslintrc.js
+*.log
+.DS_Store
