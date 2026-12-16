@@ -1,4 +1,5 @@
 const express = require('express')
+const path = require('path')
 
 const app = express()
 const port = Number(process.env.PORT) || 8080
@@ -13,7 +14,10 @@ app.use((req, res, next) => {
 
 app.use(express.json())
 
-app.get('/', (req, res) => {
+// 托管 Web 版计算器页面，访问 / 时返回 index.html
+app.use(express.static(path.join(__dirname, 'public')))
+
+app.get('/api/info', (req, res) => {
   res.json({
     ok: true,
     service: 'express-eaeg',
